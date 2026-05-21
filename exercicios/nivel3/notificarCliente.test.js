@@ -5,8 +5,42 @@ const { notificarCliente } = require("./notificarCliente");
 //   - enviarSms recebeu telefone e mensagem corretos (toHaveBeenCalledWith)
 //   - telefone vazio → enviarSms NÃO foi chamado (not.toHaveBeenCalled)
 
-test.todo("com telefone válido, enviarSms é chamado uma vez");
-test.todo(
-  "com telefone válido, enviarSms recebe { telefone, mensagem } corretos",
-);
-test.todo("com telefone vazio, enviarSms NÃO é chamado");
+test("com telefone válido, enviarSms é chamado uma vez", () => {
+  const enviarSms = jest.fn();
+
+  notificarCliente({
+    telefone: "47999990000",
+    mensagem: "Chamado atualizado",
+    enviarSms,
+  });
+
+  expect(enviarSms).toHaveBeenCalledTimes(1);
+});
+
+test("com telefone válido, enviarSms recebe { telefone, mensagem } corretos", () => {
+  const enviarSms = jest.fn();
+
+  notificarCliente({
+    telefone: "47999990000",
+    mensagem: "Chamado atualizado",
+    enviarSms,
+  });
+
+  expect(enviarSms).toHaveBeenCalledWith({
+    telefone: "47999990000",
+    mensagem: "Chamado atualizado",
+  });
+});
+
+test("com telefone vazio, enviarSms NÃO é chamado", () => {
+  const enviarSms = jest.fn();
+
+  const resultado = notificarCliente({
+    telefone: "",
+    mensagem: "Chamado atualizado",
+    enviarSms,
+  });
+
+  expect(resultado).toEqual({ ok: false });
+  expect(enviarSms).not.toHaveBeenCalled();
+});

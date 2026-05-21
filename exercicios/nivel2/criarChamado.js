@@ -7,7 +7,16 @@
 // Use Date.now() para gerar id.
 
 function criarChamado({ titulo, descricao }) {
-  // sua implementação aqui
+  if (!titulo) {
+    throw new Error("titulo obrigatorio");
+  }
+
+  return {
+    id: Date.now(),
+    titulo,
+    descricao,
+    status: "aberto",
+  };
 }
 
 module.exports = { criarChamado };

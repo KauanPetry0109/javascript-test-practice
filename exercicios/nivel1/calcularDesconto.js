@@ -8,7 +8,7 @@
 //   calcularDesconto(200, 0)     → 200
 
 function calcularDesconto(preco, percentual) {
-  // sua implementação aqui
+  return preco - preco * percentual;
 }
 
 module.exports = { calcularDesconto };

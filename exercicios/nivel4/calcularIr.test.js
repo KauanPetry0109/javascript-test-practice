@@ -6,18 +6,36 @@ const { calcularIr } = require("./calcularIr");
 
 describe("calcularIr", () => {
   describe("faixa isenta", () => {
-    test.todo("salário R$ 1500 → IR 0");
-    test.todo("salário R$ 2000 (borda) → IR 0");
+    test("salário R$ 1500 → IR 0", () => {
+      expect(calcularIr(1500)).toBe(0);
+    });
+
+    test("salário R$ 2000 (borda) → IR 0", () => {
+      expect(calcularIr(2000)).toBe(0);
+    });
   });
 
   describe("faixa intermediária (15%)", () => {
-    test.todo("salário R$ 2001 (borda inferior) → IR ~0.15");
-    test.todo("salário R$ 3000 → IR 150");
-    test.todo("salário R$ 4000 (borda superior) → IR 300");
+    test("salário R$ 2001 (borda inferior) → IR ~0.15", () => {
+      expect(calcularIr(2001)).toBeCloseTo(0.15);
+    });
+
+    test("salário R$ 3000 → IR 150", () => {
+      expect(calcularIr(3000)).toBe(150);
+    });
+
+    test("salário R$ 4000 (borda superior) → IR 300", () => {
+      expect(calcularIr(4000)).toBe(300);
+    });
   });
 
   describe("faixa superior (27.5%)", () => {
-    test.todo("salário R$ 4001 (borda inferior) → IR 300.275");
-    test.todo("salário R$ 6000 → IR 850");
+    test("salário R$ 4001 (borda inferior) → IR 300.275", () => {
+      expect(calcularIr(4001)).toBeCloseTo(300.275);
+    });
+
+    test("salário R$ 6000 → IR 850", () => {
+      expect(calcularIr(6000)).toBe(850);
+    });
   });
 });

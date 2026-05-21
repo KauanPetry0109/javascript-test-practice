@@ -8,7 +8,17 @@
 //   sem '.' no domínio → { ok: false, razao: 'sem-ponto' }
 
 function validarEmail(email) {
-  // sua implementação aqui
+  if (!email.includes("@")) {
+    return { ok: false, razao: "sem-arroba" };
+  }
+
+  const dominio = email.split("@")[1];
+
+  if (!dominio.includes(".")) {
+    return { ok: false, razao: "sem-ponto" };
+  }
+
+  return { ok: true };
 }
 
 module.exports = { validarEmail };

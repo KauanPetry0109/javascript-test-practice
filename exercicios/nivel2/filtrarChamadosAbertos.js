@@ -12,7 +12,9 @@
 //   → [1, 3]
 
 function filtrarChamadosAbertos(chamados) {
-  // sua implementação aqui
+  return chamados
+    .filter((chamado) => chamado.status === "aberto")
+    .map((chamado) => chamado.id);
 }
 
 module.exports = { filtrarChamadosAbertos };

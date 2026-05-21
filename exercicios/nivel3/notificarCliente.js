@@ -7,7 +7,12 @@
 // - Se telefone for válido: chamar enviarSms({ telefone, mensagem }) e retornar { ok: true }.
 
 function notificarCliente({ telefone, mensagem, enviarSms }) {
-  // sua implementação aqui
+  if (!telefone) {
+    return { ok: false };
+  }
+
+  enviarSms({ telefone, mensagem });
+  return { ok: true };
 }
 
 module.exports = { notificarCliente };
